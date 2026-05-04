@@ -31,12 +31,14 @@ int main()
 
     mostrarPersonas(nombres);
 
+    //BUSCAR NOMRE POR ID
     int i;
     printf("Ingrese el ID del nombre que desea buscar: ");
     scanf("%d", &i);
 
     buscaNombrePorID(nombres, i);
 
+    //BUSCAR NOMBRE POR PALABRA
     char palabraClave[20];
     printf("Ingrese una palbra clave para buscar entre la lista de nombres: ");
     scanf("%s", palabraClave);
