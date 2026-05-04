@@ -29,30 +29,66 @@ int main()
         nombres[i] = nombre;
     }
 
+    printf("\n------MUESTRO NOMBRES------\n");
     mostrarPersonas(nombres);
 
-    //BUSCAR NOMRE POR ID
-    int i;
-    printf("Ingrese el ID del nombre que desea buscar: ");
-    scanf("%d", &i);
+    // INTERACCION DEL USUARIO PARA BUSCAR
+    int opcion;
 
-    buscaNombrePorID(nombres, i);
-
-    //BUSCAR NOMBRE POR PALABRA
-    char palabraClave[20];
-    printf("Ingrese una palbra clave para buscar entre la lista de nombres: ");
-    scanf("%s", palabraClave);
-
-    int pos = buscarNombrePorPalabra(nombres, palabraClave);
-    if (pos != -1)
+    do
     {
-        printf("%s\n", nombres[pos]);
-    }
-    else
-    {
-        printf("No se encontro ningun nombre con la palabra ingresada");
-    }
+        printf("\nComo desea buscar?\n");
+        printf("1 -> Por ID\n");
+        printf("2 -> Por palabra clave\n");
+        printf("0 -> Salir\n");
+        printf("Opcion: ");
+        scanf("%d", &opcion);
+        
+        switch (opcion)
+        {
+        case 1:
+        {
+            // BUSCAR NOMRE POR ID
+            printf("\n------BUSCO NOMBRE POR ID------\n");
+            int i;
+            printf("Ingrese el ID del nombre que desea buscar: ");
+            scanf("%d", &i);
 
+            buscaNombrePorID(nombres, i);
+            break;
+        }
+        case 2:
+        {
+            // BUSCAR NOMBRE POR PALABRA
+            printf("\n------BUSCO NOMBRE POR PALABRA------\n");
+            char palabraClave[20];
+            printf("Ingrese una palabra clave para buscar entre la lista de nombres: ");
+            scanf("%s", palabraClave);
+
+            int pos = buscarNombrePorPalabra(nombres, palabraClave);
+            if (pos != -1)
+            {
+                printf("%s\n", nombres[pos]);
+            }
+            else
+            {
+                printf("No se encontro ningun nombre con la palabra ingresada\n");
+            }
+            break;
+        }
+        case 0:
+        {
+            printf("Saliendo del programa...\n");
+            break;
+        }
+        default:
+        {
+            printf("Opcion ingresada INCORRECTA, por favor intente de nuevo\n");
+        }
+        }
+    } while (opcion != 0);
+
+    // LIBERO MEMORIAS (SIEMPRE AL FINAL)
     for (int i = 0; i < N; i++)
     {
         free(nombres[i]); // borra cada nombre
@@ -67,17 +103,19 @@ void mostrarPersonas(char **arreV)
 {
     for (int i = 0; i < N; i++)
     {
-        printf("Nombre %i: %s \n", i + 1, arreV[i]);
+        printf("Nombre %i: %s\n", i + 1, arreV[i]);
     }
 }
 
-void buscaNombrePorID(char **arreV, int id){
-    if (id >= 0 && id <= N)
+void buscaNombrePorID(char **arreV, int id)
+{
+    if (id > 0 && id <= N)
     {
-        printf("El nombre en la posicion %d es: %s ", id, arreV[id-1]);
-    } else
+        printf("El nombre en la posicion %d es: %s\n", id, arreV[id - 1]);
+    }
+    else
     {
-        printf("No se encontro el valor buscado");
+        printf("No se encontro el valor buscado\n");
     }
 }
 
@@ -89,9 +127,6 @@ int buscarNombrePorPalabra(char **arreV, char *palabraClave)
         {
             return i;
         }
-        else
-        {
-            return -1;
-        }
     }
+    return -1;
 }
