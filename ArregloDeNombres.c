@@ -6,7 +6,8 @@
 #define M 100
 
 void mostrarPersonas(char **arreV);
-int buscarNombre(char **arreV, char *palabraClave);
+void buscaNombrePorID(char **arreV, int id);
+int buscarNombrePorPalabra(char **arreV, char *palabraClave);
 
 int main()
 {
@@ -30,11 +31,17 @@ int main()
 
     mostrarPersonas(nombres);
 
+    int i;
+    printf("Ingrese el ID del nombre que desea buscar: ");
+    scanf("%d", &i);
+
+    buscaNombrePorID(nombres, i);
+
     char palabraClave[20];
     printf("Ingrese una palbra clave para buscar entre la lista de nombres: ");
     scanf("%s", palabraClave);
 
-    int pos = buscarNombre(nombres, palabraClave);
+    int pos = buscarNombrePorPalabra(nombres, palabraClave);
     if (pos != -1)
     {
         printf("%s\n", nombres[pos]);
@@ -62,7 +69,17 @@ void mostrarPersonas(char **arreV)
     }
 }
 
-int buscarNombre(char **arreV, char *palabraClave)
+void buscaNombrePorID(char **arreV, int id){
+    if (id >= 0 && id <= N)
+    {
+        printf("El nombre en la posicion %d es: %s ", id, arreV[id-1]);
+    } else
+    {
+        printf("No se encontro el valor buscado");
+    }
+}
+
+int buscarNombrePorPalabra(char **arreV, char *palabraClave)
 {
     for (int i = 0; i < N; i++)
     {
