@@ -6,6 +6,7 @@
 #define M 100
 
 void mostrarPersonas(char **arreV);
+void buscaNombre(char **arreV, int id);
 
 int main()
 {
@@ -29,6 +30,12 @@ int main()
 
     mostrarPersonas(nombres);
 
+    int i;
+    printf("Ingrese el ID del nombre que desea buscar: ");
+    scanf("%d", &i);
+
+    buscaNombre(nombres, i);
+
     for (int i = 0; i < N; i++)
     {
         free(nombres[i]); // borra cada nombre
@@ -44,5 +51,15 @@ void mostrarPersonas(char **arreV)
     for (int i = 0; i < N; i++)
     {
         printf("Nombre %i: %s \n", i + 1, arreV[i]);
+    }
+}
+
+void buscaNombre(char **arreV, int id){
+    if (id >= 0 && id <= N)
+    {
+        printf("El nombre en la posicion %d es: %s ", id, arreV[id-1]);
+    } else
+    {
+        printf("No se encontro el valor buscado");
     }
 }
